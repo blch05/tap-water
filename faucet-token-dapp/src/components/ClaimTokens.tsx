@@ -14,7 +14,6 @@ export function ClaimTokens() {
   const [txHash, setTxHash] = useState<string | null>(null)
   const [faucetAmount, setFaucetAmount] = useState('1,000,000')
 
-  // Cargar estado del usuario
   useEffect(() => {
     if (address && isAuthenticated) {
       loadUserStatus()
@@ -74,7 +73,6 @@ export function ClaimTokens() {
       setTxHash(result.txHash)
       setHasClaimed(true)
       
-      // Recargar estado después de 3 segundos
       setTimeout(() => loadUserStatus(), 3000)
     } catch (error: any) {
       toast.dismiss(loadingToast)
@@ -106,8 +104,7 @@ export function ClaimTokens() {
             🔐 AUTENTICACIÓN REQUERIDA
           </p>
           <p className="text-xs text-slate-300 font-mono">
-            // Debes autenticarte con Sign-In with Ethereum (SIWE) para poder reclamar tokens.
-            Haz clic en "Autenticar SIWE" arriba.
+            Debes autenticarte con Sign-In with Ethereum (SIWE) para poder reclamar tokens.
           </p>
         </div>
         
@@ -150,7 +147,7 @@ export function ClaimTokens() {
             <span className="text-emerald-400">✅</span> YA HAS RECLAMADO TUS TOKENS
           </p>
           <p className="text-xs text-slate-400 mt-2 font-mono">
-            // Solo puedes reclamar una vez por dirección
+            Solo puedes reclamar una vez por dirección
           </p>
         </div>
       ) : (
@@ -172,7 +169,7 @@ export function ClaimTokens() {
               <div className="flex items-center gap-3">
                 <div className="animate-spin rounded-full h-5 w-5 border-4 border-slate-700 border-t-blue-400"></div>
                 <p className="text-sm text-blue-300 font-mono">
-                  // El backend está procesando tu transacción...
+                  El backend está procesando tu transacción...
                 </p>
               </div>
             </div>

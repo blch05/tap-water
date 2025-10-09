@@ -1,0 +1,23 @@
+{
+  "name": "faucet-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend with SIWE authentication for FaucetToken dApp",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "keywords": ["ethereum", "siwe", "web3", "faucet"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "siwe": "^2.1.4",
+    "jsonwebtoken": "^9.0.2",
+    "viem": "^2.37.9",
+    "express-rate-limit": "^7.1.5"
+  }
+}

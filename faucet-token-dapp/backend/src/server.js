@@ -8,17 +8,15 @@ import { errorHandler } from './middleware/errorHandler.js'
 const app = express()
 const PORT = config.PORT
 
-// Middleware - CORS configurado para desarrollo
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:5174',
   'http://localhost:5175',
   config.FRONTEND_URL
-].filter((url, index, self) => url && self.indexOf(url) === index) // Remove duplicates and nulls
+].filter((url, index, self) => url && self.indexOf(url) === index)
 
 app.use(cors({
   origin: function (origin, callback) {
-    // Permitir requests sin origin (como Postman, curl, etc.)
     if (!origin) return callback(null, true)
     
     if (allowedOrigins.includes(origin)) {
@@ -31,11 +29,9 @@ app.use(cors({
 }))
 app.use(express.json())
 
-// Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/faucet', faucetRoutes)
 
-// Health check
 app.get('/api/health', (req, res) => {
   res.json({ 
     status: 'ok', 
@@ -44,10 +40,8 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-// Error handling
 app.use(errorHandler)
 
-// Start server
 app.listen(PORT, () => {
   console.log(`🚀 Backend server running on http://localhost:${PORT}`)
   console.log(`📡 Environment: ${config.NODE_ENV}`)

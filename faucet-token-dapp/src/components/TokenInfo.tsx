@@ -13,7 +13,6 @@ export function TokenInfo() {
 
   useEffect(() => {
     loadData()
-    // Recargar cada 10 segundos
     const interval = setInterval(loadData, 10000)
     return () => clearInterval(interval)
   }, [address, isAuthenticated])
@@ -22,11 +21,9 @@ export function TokenInfo() {
     try {
       setIsLoading(true)
       
-      // Cargar info del token (público)
       const info = await faucetAPI.getInfo()
       setTokenInfo(info.token)
 
-      // Cargar balance del usuario (si está autenticado)
       if (address && isAuthenticated) {
         const status = await faucetAPI.getStatus(address)
         setBalance(Number(status.balanceFormatted).toLocaleString('es-ES', {
@@ -74,7 +71,7 @@ export function TokenInfo() {
             ) : isAuthenticated ? (
               `${balance} ${tokenInfo.symbol || 'tokens'}`
             ) : (
-              <span className="text-sm text-slate-500">// Autentica para ver</span>
+              <span className="text-sm text-slate-500">Autentica para ver</span>
             )}
           </p>
         </div>
